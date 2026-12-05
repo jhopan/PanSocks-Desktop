@@ -40,10 +40,10 @@ Aset dibuat otomatis oleh `.github/workflows/build-desktop-release.yml` saat tag
 
 | Platform | File |
 |---|---|
-| **Windows** | `SocksClientDesktop_Setup_v*.exe` (installer + core) |
-| **Linux x86_64** | `socksclient_*_amd64.deb`, `SocksClient-linux-amd64-*.tar.gz` |
-| **Linux arm64** | `socksclient_*_arm64.deb`, `SocksClient-linux-arm64-*.tar.gz` |
-| **macOS** | `SocksClient-macos-universal-*.tar.gz` (Intel + Apple Silicon) |
+| **Windows** | `PanSocks_Setup_v*.exe` (installer + core) |
+| **Linux x86_64** | `pansocks_*_amd64.deb`, `PanSocks-linux-amd64-*.tar.gz` |
+| **Linux arm64** | `pansocks_*_arm64.deb`, `PanSocks-linux-arm64-*.tar.gz` |
+| **macOS** | `PanSocks-macos-universal-*.tar.gz` (Intel + Apple Silicon) |
 
 ## Quick Start
 
@@ -54,7 +54,7 @@ Aset dibuat otomatis oleh `.github/workflows/build-desktop-release.yml` saat tag
 
 ### Linux
 ```bash
-sudo dpkg -i socksclient_*_amd64.deb
+sudo dpkg -i pansocks_*_amd64.deb
 sudo socksgui                          # GUI (Gio)
 # atau headless:
 sudo socksctl up -host 10.0.0.1 -port 1080
@@ -62,8 +62,8 @@ sudo socksctl up -host 10.0.0.1 -port 1080
 
 ### macOS
 ```bash
-tar -xzf SocksClient-macos-universal-*.tar.gz
-cd SocksClient && ./install.sh
+tar -xzf PanSocks-macos-universal-*.tar.gz
+cd PanSocks && ./install.sh
 sudo socksctl up -host 10.0.0.1 -port 1080
 ```
 
@@ -101,17 +101,17 @@ Butuh Go 1.25+ dan GCC (cgo untuk Gio).
 bash scripts/fetch-core.sh              # unduh sing-box core ke embed/
 go test -count=1 ./internal/...         # unit test
 go build -trimpath -ldflags="-s -w -H windowsgui" \
-  -o SocksClient.exe ./cmd/socksgui-gio # GUI Windows
+  -o PanSocks.exe ./cmd/socksgui-gio    # GUI Windows
 go build -trimpath -o socksctl ./cmd/socksctl
 ```
 
-Installer Windows: `ISCC.exe setup.iss` (Inno Setup) setelah `SocksClient.exe` ada.
+Installer Windows: `ISCC.exe setup.iss` (Inno Setup) setelah `PanSocks.exe` ada.
 
 Release manual (tanpa CI):
 
 ```bash
-bash scripts/package-linux.sh   # -> dist/*.deb + tarball
-bash scripts/package-macos.sh    # -> dist/SocksClient-macos-universal-*.tar.gz
+bash scripts/package-linux.sh   # -> dist/pansocks_*.deb + dist/PanSocks-linux-*.tar.gz
+bash scripts/package-macos.sh   # -> dist/PanSocks-macos-universal-*.tar.gz
 ```
 
 > Core sing-box TIDAK di-track di git; selalu diambil dari release `core` di

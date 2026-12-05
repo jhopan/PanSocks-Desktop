@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
 # Fetch the minimal sing-box core (built by .github/workflows/build-core.yml)
-# into desktop/embed/sing-box.exe.
+# into embed/sing-box.exe.
 #
 # The core is NOT tracked in git - the repo stays small and GitHub Actions is
 # the only builder. The installer bundles whatever this script downloads.
 #
 # Usage:
-#   desktop/scripts/fetch-core.sh                 # windows-amd64 (default)
-#   ASSET=sing-box-v<version>-windows-386.zip desktop/scripts/fetch-core.sh
-#   GH_REPO=jhopan/SocksClient TAG=core desktop/scripts/fetch-core.sh
+#   scripts/fetch-core.sh                 # windows-amd64 (default)
+#   ASSET=sing-box-v<version>-windows-386.zip scripts/fetch-core.sh
+#   GH_REPO=jhopan/SocksClient TAG=core scripts/fetch-core.sh
 set -euo pipefail
 
 GH_REPO="${GH_REPO:-jhopan/SocksClient}"

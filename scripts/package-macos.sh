@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Paket macOS untuk socksctl: satu tarball universal (Intel + Apple Silicon).
+# Paket macOS untuk PanSocks: satu tarball universal (Intel + Apple Silicon).
 # Dijalankan di CI (macos-15) atau lokal di macOS.
 set -euo pipefail
 
@@ -35,12 +35,12 @@ lipo -info "$OUT/bin/socksctl-universal"
 
 pkg="$OUT/macos-$VERSION"
 rm -rf "$pkg"
-mkdir -p "$pkg/SocksClient"
-install -m 0755 "$OUT/bin/socksctl-universal" "$pkg/SocksClient/socksctl"
-install -m 0755 "$OUT/bin/socksgui-universal" "$pkg/SocksClient/socksgui"
-install -m 0755 "$OUT/core/sing-box-universal" "$pkg/SocksClient/sing-box"
+mkdir -p "$pkg/PanSocks"
+install -m 0755 "$OUT/bin/socksctl-universal" "$pkg/PanSocks/socksctl"
+install -m 0755 "$OUT/bin/socksgui-universal" "$pkg/PanSocks/socksgui"
+install -m 0755 "$OUT/core/sing-box-universal" "$pkg/PanSocks/sing-box"
 
-app="$pkg/SocksClient.app"
+app="$pkg/PanSocks.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 install -m 0755 "$OUT/bin/socksgui-universal" "$app/Contents/MacOS/socksgui"
 
@@ -60,9 +60,9 @@ cat > "$app/Contents/Info.plist" <<PLIST
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key><string>Socks Client</string>
-    <key>CFBundleDisplayName</key><string>Socks Client</string>
-    <key>CFBundleIdentifier</key><string>my.id.jhopanstore.socksclient</string>
+    <key>CFBundleName</key><string>PanSocks</string>
+    <key>CFBundleDisplayName</key><string>PanSocks</string>
+    <key>CFBundleIdentifier</key><string>my.id.jhopanstore.pansocks</string>
     <key>CFBundleExecutable</key><string>socksgui</string>
     <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
@@ -76,7 +76,7 @@ PLIST
 printf 'APPL????' > "$app/Contents/PkgInfo"
 echo "app bundle siap: $app"
 
-cat > "$pkg/SocksClient/install.sh" <<'EOS'
+cat > "$pkg/PanSocks/install.sh" <<'EOS'
 #!/bin/sh
 # Pasang ke /usr/local (butuh sudo).
 set -e
@@ -88,10 +88,10 @@ if [ -f "$dir/socksgui" ]; then
   sudo install -m 0755 "$dir/socksgui" /usr/local/bin/socksgui
   echo "GUI Gio terpasang: sudo socksgui"
 fi
-if [ -d "$dir/../SocksClient.app" ]; then
-  sudo rm -rf /Applications/SocksClient.app
-  sudo cp -R "$dir/../SocksClient.app" /Applications/
-  echo "SocksClient.app disalin ke /Applications"
+if [ -d "$dir/../PanSocks.app" ]; then
+  sudo rm -rf /Applications/PanSocks.app
+  sudo cp -R "$dir/../PanSocks.app" /Applications/
+  echo "PanSocks.app disalin ke /Applications"
 fi
 echo "terpasang: /usr/local/bin/socksctl"
 echo
@@ -99,10 +99,10 @@ echo "pakai:"
 echo "  sudo socksctl up  -host <IP> -port <PORT>    # jalan di terminal"
 echo "  sudo socksctl gui -host <IP> -port <PORT>    # UI di browser"
 EOS
-chmod 0755 "$pkg/SocksClient/install.sh"
+chmod 0755 "$pkg/PanSocks/install.sh"
 
 # Launcher klik-dua-kali: minta hak admin lewat dialog macOS, lalu buka UI browser.
-cat > "$pkg/SocksClient/SocksClient.command" <<'EOS'
+cat > "$pkg/PanSocks/PanSocks.command" <<'EOS'
 #!/bin/sh
 # Klik dua kali: meminta password admin, lalu menjalankan GUI AppKit.
 dir=$(CDPATH= cd -- "$(dirname "$0")" && pwd)
@@ -115,25 +115,25 @@ osascript -e "do shell script "$dir/socksctl gui -listen 127.0.0.1:17800" with a
 sleep 3
 open "$URL"
 EOS
-chmod 0755 "$pkg/SocksClient/SocksClient.command"
+chmod 0755 "$pkg/PanSocks/PanSocks.command"
 
-cat > "$pkg/SocksClient/README-macos.txt" <<'EOS'
-Socks Client - macOS
-====================
+cat > "$pkg/PanSocks/README-macos.txt" <<'EOS'
+PanSocks - macOS
+================
 
 Isi:
-  SocksClient.app      GUI Gio (universal: Intel + Apple Silicon)
-  SocksClient/socksgui GUI yang sama sebagai binary lepas
-  SocksClient/socksctl CLI (TUN di terminal + UI browser)
-  SocksClient/sing-box core minimal
-  install.sh, SocksClient.command
+  PanSocks.app      GUI Gio (universal: Intel + Apple Silicon)
+  PanSocks/socksgui GUI yang sama sebagai binary lepas
+  PanSocks/socksctl CLI (TUN di terminal + UI browser)
+  PanSocks/sing-box core minimal
+  install.sh, PanSocks.command
 
 Pakai cepat:
-  - GUI: klik dua kali SocksClient.command (minta password admin, lalu jendela
-    GUI terbuka), atau dari terminal:  sudo ./SocksClient/socksgui
-  - Tanpa GUI:  sudo ./SocksClient/socksctl up -host 10.0.0.1 -port 1080
-  - Pasang permanen:  ./SocksClient/install.sh  (menyalin socksgui ke
-    /usr/local/bin dan SocksClient.app ke /Applications)
+  - GUI: klik dua kali PanSocks.command (minta password admin, lalu jendela
+    GUI terbuka), atau dari terminal:  sudo ./PanSocks/socksgui
+  - Tanpa GUI:  sudo ./PanSocks/socksctl up -host 10.0.0.1 -port 1080
+  - Pasang permanen:  ./PanSocks/install.sh  (menyalin socksgui ke
+    /usr/local/bin dan PanSocks.app ke /Applications)
 
 Pasang permanen:
   ./install.sh
@@ -142,21 +142,21 @@ Catatan penting
 - TUN di macOS butuh hak root, jadi setiap perintah dijalankan dengan sudo.
 - Binary ini BELUM ditandatangani/notarized (tidak ada Apple Developer ID).
   Kalau macOS menolak menjalankannya sebagai "tidak dikenal", jalankan sekali:
-    xattr -dr com.apple.quarantine SocksClient
-  atau klik kanan pada SocksClient.command lalu Open.
+    xattr -dr com.apple.quarantine PanSocks
+  atau klik kanan pada PanSocks.command lalu Open.
 - Server wajib berupa IP (hostname akan di-resolve di luar tunnel).
 - Log core muncul di terminal; hentikan dengan Ctrl+C.
 EOS
 
 # Dibuat dari dalam folder paket (BSD tar macOS tidak perlu --transform, dan
 # opsinya harus sebelum operand - pelajaran dari run pertama).
-(cd "$pkg" && tar -czf "$OUT/SocksClient-macos-universal-${VERSION}.tar.gz" SocksClient SocksClient.app)
+(cd "$pkg" && tar -czf "$OUT/PanSocks-macos-universal-${VERSION}.tar.gz" PanSocks PanSocks.app)
 echo "isi arsip:"
-tar -tzf "$OUT/SocksClient-macos-universal-${VERSION}.tar.gz" | head -12
+tar -tzf "$OUT/PanSocks-macos-universal-${VERSION}.tar.gz" | head -12
 echo "== checksum"
 # macOS tidak punya sha256sum (BSD: shasum -a 256). Format keluarannya sama,
 # jadi file ini tetap bisa diverifikasi dengan `sha256sum -c` di Linux/Windows.
 sha() {
   if command -v sha256sum >/dev/null 2>&1; then sha256sum "$@"; else shasum -a 256 "$@"; fi
 }
-(cd "$OUT" && sha SocksClient-macos-universal-*.tar.gz > SHA256SUMS-macos.txt && cat SHA256SUMS-macos.txt)
+(cd "$OUT" && sha PanSocks-macos-universal-*.tar.gz > SHA256SUMS-macos.txt && cat SHA256SUMS-macos.txt)

@@ -1,6 +1,6 @@
 //go:build (linux || darwin || windows) && cgo
 
-// Socks Client - GUI Gio, satu kode untuk Windows, Linux dan macOS.
+// PanSocks - GUI Gio, satu kode untuk Windows, Linux dan macOS.
 //
 // Alur: form -> Connect -> cek host/port, cek koneksi TCP, cek autentikasi
 // SOCKS5 (internal/engine), baru core sing-box dijalankan, lalu HTTP ping
@@ -32,7 +32,7 @@ import (
 )
 
 const (
-	appVersion = "1.7.0.9"
+	appVersion = "1.7.0.10"
 )
 
 var (
@@ -109,7 +109,7 @@ func terbuka(st settings.Settings) {
 	go func() {
 		win = new(app.Window)
 		win.Option(
-			app.Title("Socks Client"),
+			app.Title("PanSocks"),
 			app.Size(unit.Dp(420), unit.Dp(480)),
 			app.MaxSize(unit.Dp(420), unit.Dp(480)),
 			app.MinSize(unit.Dp(420), unit.Dp(480)),

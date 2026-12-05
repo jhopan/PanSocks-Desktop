@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # TUN self-test for Windows (run from git-bash AS ADMINISTRATOR).
 #
-#   desktop/scripts/tun-selftest.sh [physical-interface]
+#   scripts/tun-selftest.sh [physical-interface]
 #
 # It spins up a local SOCKS5 server, points the real TUN config at it, then
 # proves the tunnel carries TCP *and* DNS, and finally checks that the adapter,
@@ -19,7 +19,7 @@ SOCKS_PORT="${SOCKS_PORT:-11080}"
 mkdir -p "$WORK"
 
 if [ ! -f "$CORE" ]; then
-  echo "core not found at $CORE - run desktop/scripts/fetch-core.sh first" >&2
+  echo "core not found at $CORE - run scripts/fetch-core.sh first" >&2
   exit 1
 fi
 if ! net session >/dev/null 2>&1; then

@@ -97,5 +97,5 @@ jobs:
 
       - name: Build Gio GUI (Windows)
         run: |
-          CGO_ENABLED=1 go build -trimpath -ldflags="-s -w -H windowsgui" -o SocksClient.exe ./cmd/socksgui-gio
-          echo "SocksClient.exe: $(stat -c%s SocksClient.exe) bytes"
+          CGO_ENABLED=1 go build -trimpath -ldflags="-s -w -H windowsgui" -o PanSocks.exe ./cmd/socksgui-gio
+          echo "PanSocks.exe: $(stat -c%s PanSocks.exe) bytes"

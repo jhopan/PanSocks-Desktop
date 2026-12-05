@@ -240,7 +240,7 @@ func openBrowser(url string) {
 }
 
 const guiPage = `<!doctype html>
-<html lang="id"><head><meta charset="utf-8"><title>Socks Client</title>
+<html lang="id"><head><meta charset="utf-8"><title>PanSocks</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
  body{background:#0a0a0c;color:#f5f5f7;font:14px/1.5 system-ui,Segoe UI,Roboto,sans-serif;margin:0;padding:28px}
@@ -255,7 +255,7 @@ const guiPage = `<!doctype html>
  pre{background:#101014;border:1px solid #2a2a32;border-radius:8px;padding:10px;height:220px;overflow:auto;font-size:11px;white-space:pre-wrap}
  .ok{color:#1cb862}.bad{color:#dc3c3c}
 </style></head><body>
-<h1>Socks Client</h1>
+<h1>PanSocks</h1>
 <div class="sub">Tunnel SOCKS5 - semua trafik lewat server kamu (Linux/macOS)</div>
 <div class="card">
   <label>Server IP</label><input type="text" id="host" placeholder="10.0.0.1">

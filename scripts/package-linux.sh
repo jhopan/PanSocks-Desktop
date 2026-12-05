@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Paket Linux untuk socksctl: .deb (amd64/arm64) + tarball.
+# Paket Linux untuk PanSocks: .deb (amd64/arm64) + tarball.
 # Dijalankan di CI (ubuntu-latest) atau lokal di Linux.
 set -euo pipefail
 
@@ -29,17 +29,17 @@ for arch in amd64 arm64; do
   rm -rf "$pkg"
   mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin" "$pkg/usr/lib/socksclient" \
            "$pkg/usr/share/applications" "$pkg/lib/systemd/system" \
-           "$pkg/usr/share/doc/socksclient" \
+           "$pkg/usr/share/doc/pansocks" \
            "$pkg/usr/share/icons/hicolor/256x256/apps"
 
   install -m 0755 "$OUT/bin/socksctl-$arch" "$pkg/usr/bin/socksctl"
-  install -m 0644 "$DESKTOP/embed/app-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/socksclient.png"
+  install -m 0644 "$DESKTOP/embed/app-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/pansocks.png"
   install -m 0755 "$OUT/core/sing-box-linux-$arch" "$pkg/usr/lib/socksclient/sing-box"
   if [ "$arch" = "amd64" ]; then
     install -m 0755 "$OUT/bin/socksgui-amd64" "$pkg/usr/bin/socksgui"
   fi
 
-  cat > "$pkg/usr/bin/socksclient-gui" <<'EOS'
+  cat > "$pkg/usr/bin/pansocks-gui" <<'EOS'
 #!/bin/sh
 # GUI native (GTK3) dengan hak root: TUN butuh root untuk membuat interface + route.
 # Kalau binary GUI tidak ada (mis. paket arm64), jatuh ke UI browser lewat CLI.
@@ -54,28 +54,28 @@ if command -v pkexec >/dev/null 2>&1; then
 fi
 exec sudo /usr/bin/socksctl gui "$@"
 EOS
-  chmod 0755 "$pkg/usr/bin/socksclient-gui"
+  chmod 0755 "$pkg/usr/bin/pansocks-gui"
 
-  cat > "$pkg/usr/share/applications/socksclient.desktop" <<'EOS'
+  cat > "$pkg/usr/share/applications/pansocks.desktop" <<'EOS'
 [Desktop Entry]
 Type=Application
-Name=Socks Client
+Name=PanSocks
 Comment=SOCKS5 tunnel (TUN) - semua trafik lewat server SOCKS5 kamu
-Exec=socksclient-gui
-Icon=socksclient
+Exec=pansocks-gui
+Icon=pansocks
 StartupWMClass=socksgui
 Terminal=false
 Categories=Network;
 EOS
 
-  cat > "$pkg/lib/systemd/system/socksclient.service" <<'EOS'
+  cat > "$pkg/lib/systemd/system/pansocks.service" <<'EOS'
 [Unit]
-Description=Socks Client - tunnel SOCKS5 (TUN)
+Description=PanSocks - tunnel SOCKS5 (TUN)
 After=network-online.target
 Wants=network-online.target
 # Kredensial TIDAK ditulis di command line (bisa terlihat di `ps`), tapi
 # diambil dari environment berikut.
-EnvironmentFile=-/etc/socksclient.conf
+EnvironmentFile=-/etc/pansocks.conf
 
 [Service]
 Type=simple
@@ -89,8 +89,8 @@ RestartSec=5
 WantedBy=multi-user.target
 EOS
 
-  cat > "$pkg/usr/share/doc/socksclient/socksclient.conf.example" <<'EOS'
-# Salin ke /etc/socksclient.conf lalu isi. Dipakai systemd unit socksclient.
+  cat > "$pkg/usr/share/doc/pansocks/pansocks.conf.example" <<'EOS'
+# Salin ke /etc/pansocks.conf lalu isi. Dipakai systemd unit pansocks.
 SOCKS_HOST=10.0.0.1
 SOCKS_PORT=1080
 # MTU default 1400 (sama dengan klien Windows/Android); tidak perlu diisi kecuali
@@ -101,40 +101,43 @@ SOCKS_PORT=1080
 EOS
 
   cat > "$pkg/DEBIAN/control" <<EOS
-Package: socksclient
+Package: pansocks
 Version: $VERSION
 Section: net
 Priority: optional
 Architecture: $arch
 Maintainer: JhopanStore <jhopanstore.my.id>
-Homepage: https://github.com/jhopan/SocksClient
+Homepage: https://github.com/jhopan/PanSocks-Desktop
 Depends: libc6
-Description: SOCKS5 tunnel client (TUN) - Socks Client
+Replaces: socksclient
+Conflicts: socksclient
+Provides: socksclient
+Description: SOCKS5 tunnel client (TUN) - PanSocks
  Klien SOCKS5 untuk Linux. Seluruh trafik (TCP, UDP, DNS) dialirkan keluar
  melalui server SOCKS5, tanpa DNS leak dan tanpa IPv6 bocor.
  .
  Isi paket: /usr/bin/socksgui (GUI Gio, di paket amd64), /usr/bin/socksctl
  (CLI + UI browser), core sing-box minimal di /usr/lib/socksclient/sing-box,
- unit systemd socksclient.service (tidak
- diaktifkan otomatis), dan /etc/socksclient.conf.example.
+ unit systemd pansocks.service (tidak
+ diaktifkan otomatis), dan /etc/pansocks.conf.example.
  .
  Pakai: sudo socksctl up -host 10.0.0.1 -port 1080
        sudo socksctl gui -host 10.0.0.1 -port 1080
 EOS
 
-  dpkg-deb --root-owner-group --build "$pkg" "$OUT/socksclient_${VERSION}_${arch}.deb" >/dev/null
-  echo "   -> socksclient_${VERSION}_${arch}.deb"
+  dpkg-deb --root-owner-group --build "$pkg" "$OUT/pansocks_${VERSION}_${arch}.deb" >/dev/null
+  echo "   -> pansocks_${VERSION}_${arch}.deb"
 
   # tarball portable (tanpa root untuk dipasang, tanpa dpkg)
   tar_dir="$OUT/tar-$arch"
   rm -rf "$tar_dir"
-  mkdir -p "$tar_dir/socksclient"
-  install -m 0755 "$OUT/bin/socksctl-$arch" "$tar_dir/socksclient/socksctl"
-  install -m 0755 "$OUT/core/sing-box-linux-$arch" "$tar_dir/socksclient/sing-box"
+  mkdir -p "$tar_dir/PanSocks"
+  install -m 0755 "$OUT/bin/socksctl-$arch" "$tar_dir/PanSocks/socksctl"
+  install -m 0755 "$OUT/core/sing-box-linux-$arch" "$tar_dir/PanSocks/sing-box"
   if [ "$arch" = "amd64" ] && [ -f "$OUT/bin/socksgui-amd64" ]; then
-    install -m 0755 "$OUT/bin/socksgui-amd64" "$tar_dir/socksclient/socksgui"
+    install -m 0755 "$OUT/bin/socksgui-amd64" "$tar_dir/PanSocks/socksgui"
   fi
-  cat > "$tar_dir/socksclient/install.sh" <<'EOS'
+  cat > "$tar_dir/PanSocks/install.sh" <<'EOS'
 #!/bin/sh
 # Pasang ke /usr/local (butuh root).
 set -e
@@ -150,10 +153,10 @@ echo "terpasang: /usr/local/bin/socksctl"
 echo "pakai: sudo socksctl up -host <IP> -port <PORT>"
 echo "       sudo socksctl gui -host <IP> -port <PORT>   (UI di browser)"
 EOS
-  chmod 0755 "$tar_dir/socksclient/install.sh"
-  (cd "$tar_dir" && tar -czf "$OUT/SocksClient-linux-${arch}-${VERSION}.tar.gz" socksclient)
-  echo "   -> SocksClient-linux-${arch}-${VERSION}.tar.gz"
+  chmod 0755 "$tar_dir/PanSocks/install.sh"
+  (cd "$tar_dir" && tar -czf "$OUT/PanSocks-linux-${arch}-${VERSION}.tar.gz" PanSocks)
+  echo "   -> PanSocks-linux-${arch}-${VERSION}.tar.gz"
 done
 
 echo "== checksum"
-(cd "$OUT" && sha256sum socksclient_*.deb SocksClient-linux-*.tar.gz > SHA256SUMS-linux.txt && cat SHA256SUMS-linux.txt)
+(cd "$OUT" && sha256sum pansocks_*.deb PanSocks-linux-*.tar.gz > SHA256SUMS-linux.txt && cat SHA256SUMS-linux.txt)

@@ -73,10 +73,10 @@ jobs:
       - name: Upload Linux artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SocksClientLinux
+          name: PanSocksLinux
           path: |
             dist/*.deb
-            dist/SocksClient-linux-*.tar.gz
+            dist/PanSocks-linux-*.tar.gz
             dist/SHA256SUMS-linux.txt
 
       - name: Attach to release
@@ -85,7 +85,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ github.ref_name }}" \
-            dist/*.deb dist/SocksClient-linux-*.tar.gz dist/SHA256SUMS-linux.txt --clobber
+            dist/*.deb dist/PanSocks-linux-*.tar.gz dist/SHA256SUMS-linux.txt --clobber
 
   # macOS: satu tarball universal (lipo menyatukan Intel + Apple Silicon).
   macos:
@@ -111,9 +111,9 @@ jobs:
       - name: Upload macOS artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: SocksClientMacOS
+          name: PanSocksMacOS
           path: |
-            dist/SocksClient-macos-universal-*.tar.gz
+            dist/PanSocks-macos-universal-*.tar.gz
             dist/SHA256SUMS-macos.txt
 
       - name: Attach to release
@@ -122,7 +122,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release upload "${{ github.ref_name }}" \
-            dist/SocksClient-macos-universal-*.tar.gz dist/SHA256SUMS-macos.txt --clobber
+            dist/PanSocks-macos-universal-*.tar.gz dist/SHA256SUMS-macos.txt --clobber
 
   build:
     needs: test
@@ -163,7 +163,7 @@ jobs:
 
       - name: Build exe
         run: |
-          CGO_ENABLED=1 go build -trimpath -ldflags="-s -w -H windowsgui" -o SocksClient.exe ./cmd/socksgui-gio
+          CGO_ENABLED=1 go build -trimpath -ldflags="-s -w -H windowsgui" -o PanSocks.exe ./cmd/socksgui-gio
 
       - name: Build Installer
         run: |
@@ -184,7 +184,7 @@ jobs:
       - name: Upload installer as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SocksClientDesktop-Setup
+          name: PanSocks-Setup
           path: |
             installer_output/*.exe
             installer_output/SHA256SUMS.txt
@@ -192,8 +192,8 @@ jobs:
       - name: Upload app as artifact
         uses: actions/upload-artifact@v4
         with:
-          name: SocksClientDesktop-exe
-          path: SocksClient.exe
+          name: PanSocks-exe
+          path: PanSocks.exe
 
       # Kebijakan rilis: hanya tiga rilis yang dipertahankan - core, APK terbaru,
       # installer terbaru. Rilis lama dihapus di sini supaya halaman Releases tetap
@@ -231,11 +231,11 @@ jobs:
           files: |
             installer_output/*.exe
             installer_output/SHA256SUMS.txt
-          name: "Socks Client Desktop ${{ env.VERSION }}"
+          name: "PanSocks ${{ env.VERSION }}"
           body: |
-            ## Socks Client Desktop ${{ env.VERSION }} - Windows
+            ## PanSocks ${{ env.VERSION }} - Windows, Linux, macOS
 
-            SOCKS5 tunnel client for Windows. **All** traffic leaves the machine through
+            SOCKS5 tunnel client for Windows, Linux and macOS. **All** traffic leaves the machine through
             your SOCKS5 server - TCP, UDP and DNS - with `strict_route` so nothing can
             bypass the tunnel, while the local network (printer, hotspot admin page)
             stays reachable.
@@ -243,12 +243,12 @@ jobs:
             ### Download
             | File | Platform | What it is |
             |------|----------|------------|
-            | `SocksClientDesktop_Setup_v${{ env.VERSION }}.exe` | Windows 10/11 64-bit | installer: app + sing-box core, Start-menu entry, uninstaller |
-            | `socksclient_${{ env.VERSION }}_amd64.deb` | Linux x86_64 | Debian/Ubuntu/Mint package: `socksctl` CLI + browser UI, core, systemd unit |
-            | `socksclient_${{ env.VERSION }}_arm64.deb` | Linux arm64 | same, for ARM boards and ARM VPS |
-            | `SocksClient-linux-amd64-${{ env.VERSION }}.tar.gz` | Linux x86_64 | no-dpkg tarball with `install.sh` |
-            | `SocksClient-linux-arm64-${{ env.VERSION }}.tar.gz` | Linux arm64 | no-dpkg tarball with `install.sh` |
-            | `SocksClient-macos-universal-${{ env.VERSION }}.tar.gz` | macOS Intel + Apple Silicon | `SocksClient.app` (AppKit GUI, universal) + CLI + `install.sh` + double-clickable launcher |
+            | `PanSocks_Setup_v${{ env.VERSION }}.exe` | Windows 10/11 64-bit | installer: app + sing-box core, Start-menu entry, uninstaller |
+            | `pansocks_${{ env.VERSION }}_amd64.deb` | Linux x86_64 | Debian/Ubuntu/Mint package: `socksctl` CLI + browser UI, core, systemd unit |
+            | `pansocks_${{ env.VERSION }}_arm64.deb` | Linux arm64 | same, for ARM boards and ARM VPS |
+            | `PanSocks-linux-amd64-${{ env.VERSION }}.tar.gz` | Linux x86_64 | no-dpkg tarball with `install.sh` |
+            | `PanSocks-linux-arm64-${{ env.VERSION }}.tar.gz` | Linux arm64 | no-dpkg tarball with `install.sh` |
+            | `PanSocks-macos-universal-${{ env.VERSION }}.tar.gz` | macOS Intel + Apple Silicon | `PanSocks.app` (AppKit GUI, universal) + CLI + `install.sh` + double-clickable launcher |
 
             ### GUI per platform
 
@@ -257,14 +257,14 @@ jobs:
 
             | Platform | GUI | Toolkit | Binary | RAM (idle) |
             |---|---|---|---|---|
-            | Windows | `SocksClient.exe` | Gio (cgo) | ~12.4 MB | ~130 MB with software GL (less with a GPU) |
+            | Windows | `PanSocks.exe` | Gio (cgo) | ~12.4 MB | ~130 MB with software GL (less with a GPU) |
             | Linux | `socksgui` | Gio (cgo) | ~12 MB | same binary, same numbers |
-            | macOS | `SocksClient.app` | Gio (cgo) | ~12 MB | same binary, same numbers |
+            | macOS | `PanSocks.app` | Gio (cgo) | ~12 MB | same binary, same numbers |
 
             The Linux GUI is in the **amd64** package only: cgo cannot cross-compile it,
             so the arm64 .deb keeps the CLI plus the browser UI. macOS ships one
             universal binary; the app is unsigned, so Gatekeeper may need
-            `xattr -dr com.apple.quarantine SocksClient` once. The core process is
+            `xattr -dr com.apple.quarantine PanSocks` once. The core process is
             spawned with CREATE_NO_WINDOW, so no console window appears behind the app.
 
             ### What is in this build
@@ -286,8 +286,8 @@ jobs:
 
             ### Install - Linux
             ```bash
-            sudo dpkg -i socksclient_${{ env.VERSION }}_amd64.deb
-            socksclient-gui                                    # GTK3 GUI (asks for admin via pkexec)
+            sudo dpkg -i pansocks_${{ env.VERSION }}_amd64.deb
+            pansocks-gui                                    # GTK3 GUI (asks for admin via pkexec)
             # or from a terminal:
             sudo socksgui
             sudo socksctl up -host 10.0.0.1 -port 1080         # no GUI at all, Ctrl+C to stop
@@ -295,23 +295,23 @@ jobs:
             ```
             The package installs `/usr/bin/socksctl`, the core in
             `/usr/lib/socksclient/sing-box`, a systemd unit (not enabled - copy
-            `/usr/share/doc/socksclient/socksclient.conf.example` to
-            `/etc/socksclient.conf` first) and a desktop entry. Credentials stay out of
+            `/usr/share/doc/pansocks/pansocks.conf.example` to
+            `/etc/pansocks.conf` first) and a desktop entry. Credentials stay out of
             the command line: the CLI reads `SOCKS_USER` / `SOCKS_PASS` from the
             environment. The tarball is for systems without dpkg:
-            `tar -xzf ... && sudo ./socksclient/install.sh`.
+            `tar -xzf ... && sudo ./PanSocks/install.sh`.
 
             ### Install - macOS
             ```bash
-            tar -xzf SocksClient-macos-universal-${{ env.VERSION }}.tar.gz
-            ./SocksClient/install.sh                # GUI -> /usr/local + /Applications, CLI -> /usr/local
+            tar -xzf PanSocks-macos-universal-${{ env.VERSION }}.tar.gz
+            ./PanSocks/install.sh                   # GUI -> /usr/local + /Applications, CLI -> /usr/local
             sudo socksgui                           # AppKit GUI (TUN needs root)
             sudo socksctl up -host 10.0.0.1 -port 1080
             ```
-            Double-clicking `SocksClient.command` does the same thing: it asks for the
+            Double-clicking `PanSocks.command` does the same thing: it asks for the
             admin password and opens the GUI window. The binary is **not notarized**
             (no Apple Developer ID), so if Gatekeeper complains run
-            `xattr -dr com.apple.quarantine SocksClient` once, or right-click and Open.
+            `xattr -dr com.apple.quarantine PanSocks` once, or right-click and Open.
 
             Linux and macOS share the same engine and rules as Windows: minimal
             sing-box core, gvisor TUN stack, MTU 1400, `strict_route` with LAN
@@ -337,12 +337,12 @@ jobs:
             ### If something goes wrong
             - Press **Diagnosa** in the app and send the text
             - Log: `%LOCALAPPDATA%\SocksClientDesktop\sing-box.log`
-            - Self test on a real machine: `desktop/scripts/tun-selftest.sh` (as Administrator)
+            - Self test on a real machine: `scripts/tun-selftest.sh` (as Administrator)
             - Symptom to cause table: see the repository README
 
             ### Links
-            - Android APK: `v${{ env.VERSION }}` release
-            - Tunnel core (sing-box, built here): `core` release
+            - Tunnel core (sing-box, built in jhopan/SocksClient): release `core`
+            - Upstream Android client: jhopan/PanSocks-android
             - Source: see the repository README
           draft: false
           prerelease: false

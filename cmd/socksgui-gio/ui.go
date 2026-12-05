@@ -72,7 +72,7 @@ func form(gtx layout.Context, th *material.Theme) {
 
 	layout.UniformInset(unit.Dp(20)).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		baris := []layout.FlexChild{
-			layout.Rigid(material.Label(th, unit.Sp(15), "Socks Client").Layout),
+			layout.Rigid(material.Label(th, unit.Sp(15), "PanSocks").Layout),
 			layout.Rigid(teks(th, 11, pink, "jhopanstore - v"+appVersion)),
 			layout.Rigid(spacer(unit.Dp(14))),
 			layout.Rigid(row(th, "Host", material.Editor(th, &edHost, "IP server").Layout)),

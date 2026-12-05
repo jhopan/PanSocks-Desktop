@@ -3,8 +3,8 @@
 # Windows client) and extract the plain binary.
 #
 # Usage:
-#   SUFFIX=linux-amd64.tar.gz   desktop/scripts/fetch-core-unix.sh /tmp/out
-#   SUFFIX=darwin-arm64.tar.gz  desktop/scripts/fetch-core-unix.sh /tmp/out
+#   SUFFIX=linux-amd64.tar.gz   scripts/fetch-core-unix.sh /tmp/out
+#   SUFFIX=darwin-arm64.tar.gz  scripts/fetch-core-unix.sh /tmp/out
 #   ASSET=sing-box-v1.14.1-darwin-arm64.tar.gz ... (lewati pencarian nama)
 set -euo pipefail
 
