@@ -41,8 +41,20 @@ install -m 0755 "$OUT/bin/socksgui-universal" "$pkg/SocksClient/socksgui"
 install -m 0755 "$OUT/core/sing-box-universal" "$pkg/SocksClient/sing-box"
 
 app="$pkg/SocksClient.app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 install -m 0755 "$OUT/bin/socksgui-universal" "$app/Contents/MacOS/socksgui"
+
+# Ikon dock/Finder: iconutil butuh iconset berisi beberapa ukuran, dibuat dari
+# embed/app.png (sumber yang sama dengan ikon Windows/Linux).
+iconset="$OUT/AppIcon.iconset"
+rm -rf "$iconset"
+mkdir -p "$iconset"
+for size in 16 32 64 128 256 512; do
+  sips -z "$size" "$size" "$DESKTOP/embed/app.png" --out "$iconset/icon_${size}x${size}.png" >/dev/null
+  sips -z "$((size * 2))" "$((size * 2))" "$DESKTOP/embed/app.png" --out "$iconset/icon_${size}x${size}@2x.png" >/dev/null
+done
+iconutil -c icns "$iconset" -o "$app/Contents/Resources/AppIcon.icns"
+
 cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -52,6 +64,7 @@ cat > "$app/Contents/Info.plist" <<PLIST
     <key>CFBundleDisplayName</key><string>Socks Client</string>
     <key>CFBundleIdentifier</key><string>my.id.jhopanstore.socksclient</string>
     <key>CFBundleExecutable</key><string>socksgui</string>
+    <key>CFBundleIconFile</key><string>AppIcon</string>
     <key>CFBundlePackageType</key><string>APPL</string>
     <key>CFBundleShortVersionString</key><string>$VERSION</string>
     <key>CFBundleVersion</key><string>$VERSION</string>

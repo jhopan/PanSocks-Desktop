@@ -123,7 +123,7 @@ bash scripts/package-macos.sh    # -> dist/SocksClient-macos-universal-*.tar.gz
 |---|---|---|---|
 | GUI | Gio (cgo) | Gio (cgo) | Gio (cgo) |
 | TUN | wintun | gvisor | gvisor |
-| Binary GUI | ~12,4 MB | ~12 MB | ~12 MB |
+| Binary GUI | ~12,7 MB | ~12 MB | ~12 MB |
 | CLI `socksctl` | ~6,6 MB | ~6,6 MB | ~6,6 MB |
 | Core sing-box | 30 MB (v1.14.1-minimal, `with_gvisor`) | sama | sama |
 

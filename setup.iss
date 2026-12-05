@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "Socks Client Desktop"
-#define MyAppVersion "1.7.0.8"
+#define MyAppVersion "1.7.0.9"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "SocksClient.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"

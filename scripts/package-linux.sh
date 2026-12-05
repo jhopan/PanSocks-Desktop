@@ -29,9 +29,11 @@ for arch in amd64 arm64; do
   rm -rf "$pkg"
   mkdir -p "$pkg/DEBIAN" "$pkg/usr/bin" "$pkg/usr/lib/socksclient" \
            "$pkg/usr/share/applications" "$pkg/lib/systemd/system" \
-           "$pkg/usr/share/doc/socksclient"
+           "$pkg/usr/share/doc/socksclient" \
+           "$pkg/usr/share/icons/hicolor/256x256/apps"
 
   install -m 0755 "$OUT/bin/socksctl-$arch" "$pkg/usr/bin/socksctl"
+  install -m 0644 "$DESKTOP/embed/app-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/socksclient.png"
   install -m 0755 "$OUT/core/sing-box-linux-$arch" "$pkg/usr/lib/socksclient/sing-box"
   if [ "$arch" = "amd64" ]; then
     install -m 0755 "$OUT/bin/socksgui-amd64" "$pkg/usr/bin/socksgui"
@@ -60,6 +62,8 @@ Type=Application
 Name=Socks Client
 Comment=SOCKS5 tunnel (TUN) - semua trafik lewat server SOCKS5 kamu
 Exec=socksclient-gui
+Icon=socksclient
+StartupWMClass=socksgui
 Terminal=false
 Categories=Network;
 EOS
