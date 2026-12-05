@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "PanSocks"
-#define MyAppVersion "1.7.0.12"
+#define MyAppVersion "1.7.0.13"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "PanSocks.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"
@@ -42,7 +42,9 @@ Name: "english"; MessagesFile: "compiler:Default.isl"
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop icon"; GroupDescription: "Additional icons:"
-Name: "autostart"; Description: "Start with &Windows"; GroupDescription: "Startup:"
+; Autostart TIDAK dicentang default: app butuh admin, jadi kalau dicentang
+; Windows menampilkan UAC setiap login.
+Name: "autostart"; Description: "Start with &Windows"; GroupDescription: "Startup:"; Flags: unchecked
 
 [Files]
 Source: "PanSocks.exe"; DestDir: "{app}"; Flags: ignoreversion
