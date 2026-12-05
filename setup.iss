@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "PanSocks"
-#define MyAppVersion "1.7.0.10"
+#define MyAppVersion "1.7.0.11"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "PanSocks.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"
@@ -30,6 +30,9 @@ WizardStyle=modern
 PrivilegesRequired=admin
 UninstallDisplayIcon={app}\{#MyAppExeName}
 UsePreviousAppDir=yes
+; Jangan pakai folder Start Menu lama: setelah ganti nama, entri harus muncul
+; sebagai "PanSocks", bukan "Socks Client Desktop".
+UsePreviousGroup=no
 DisableDirPage=auto
 CloseApplications=force
 AppMutex=SocksClientDesktopMutex
@@ -44,6 +47,14 @@ Name: "autostart"; Description: "Start with &Windows"; GroupDescription: "Startu
 [Files]
 Source: "PanSocks.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "embed/sing-box.exe"; DestDir: "{app}"; Flags: ignoreversion
+
+; Sisa entri versi lama (namanya masih "Socks Client Desktop"): installer lama
+; tidak di-uninstall otomatis karena AppId-nya sama, jadi shortcut lamanya
+; dihapus di sini supaya Start Menu/pencarian tidak menampilkan dua nama.
+[InstallDelete]
+Type: filesandordirs; Name: "{commonprograms}\Socks Client Desktop"
+Type: files; Name: "{autodesktop}\Socks Client Desktop.lnk"
+Type: files; Name: "{commonstartup}\Socks Client Desktop.lnk"
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
