@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "PanSocks"
-#define MyAppVersion "1.7.0.11"
+#define MyAppVersion "1.7.0.12"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "PanSocks.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"
@@ -55,6 +55,9 @@ Source: "embed/sing-box.exe"; DestDir: "{app}"; Flags: ignoreversion
 Type: filesandordirs; Name: "{commonprograms}\Socks Client Desktop"
 Type: files; Name: "{autodesktop}\Socks Client Desktop.lnk"
 Type: files; Name: "{commonstartup}\Socks Client Desktop.lnk"
+; Binary dengan nama lama yang tertinggal di folder install (installer lama
+; memakai {autopf}\SocksClientDesktop yang dipakai ulang oleh versi ini).
+Type: files; Name: "{app}\SocksClient.exe"
 
 [Icons]
 Name: "{group}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
