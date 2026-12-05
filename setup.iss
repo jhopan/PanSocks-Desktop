@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "PanSocks"
-#define MyAppVersion "1.7.0.13"
+#define MyAppVersion "1.7.0.14"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "PanSocks.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"
@@ -33,6 +33,8 @@ UsePreviousAppDir=yes
 ; Jangan pakai folder Start Menu lama: setelah ganti nama, entri harus muncul
 ; sebagai "PanSocks", bukan "Socks Client Desktop".
 UsePreviousGroup=no
+; Task lama (autostart yang dulu tercentang) jangan diwarisi.
+UsePreviousTasks=no
 DisableDirPage=auto
 CloseApplications=force
 AppMutex=SocksClientDesktopMutex
