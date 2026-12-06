@@ -87,12 +87,15 @@ func form(gtx layout.Context, th *material.Theme) {
 
 	layout.UniformInset(unit.Dp(20)).Layout(gtx, func(gtx layout.Context) layout.Dimensions {
 		baris := []layout.FlexChild{
-			// Judul + tombol menu titik tiga di kanan.
+			// Judul + versi/kredit di bawahnya + tombol menu titik tiga di kanan.
 			layout.Rigid(func(gtx layout.Context) layout.Dimensions {
 				return layout.Flex{Axis: layout.Horizontal, Alignment: layout.Middle}.Layout(gtx,
-					layout.Rigid(material.Label(th, unit.Sp(15), "PanSocks").Layout),
-					layout.Rigid(spacerWidth(unit.Dp(6))),
-					layout.Rigid(teks(th, 11, pink, "jhopanstore - v"+appVersion)),
+					layout.Rigid(func(gtx layout.Context) layout.Dimensions {
+						return layout.Flex{Axis: layout.Vertical}.Layout(gtx,
+							layout.Rigid(material.Label(th, unit.Sp(15), "PanSocks").Layout),
+							layout.Rigid(teks(th, 10, pink, "by jhopanstore - v"+appVersion)),
+						)
+					}),
 					layout.Flexed(1, func(gtx layout.Context) layout.Dimensions {
 						return layout.Dimensions{Size: image.Pt(gtx.Constraints.Max.X, 0)}
 					}),

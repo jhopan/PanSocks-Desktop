@@ -32,7 +32,7 @@ import (
 )
 
 const (
-	appVersion = "1.7.0.15"
+	appVersion = "1.7.0.16"
 )
 
 var (

@@ -28,7 +28,7 @@ import (
 	"socks-client-desktop/internal/boxcfg"
 )
 
-const appVersion = "1.7.0.15"
+const appVersion = "1.7.0.16"
 
 func main() {
 	if len(os.Args) < 2 {

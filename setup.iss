@@ -3,7 +3,7 @@
 ; Download: https://jrsoftware.org/isdl.php
 
 #define MyAppName "PanSocks"
-#define MyAppVersion "1.7.0.15"
+#define MyAppVersion "1.7.0.16"
 #define MyAppPublisher "JhopanStore"
 #define MyAppExeName "PanSocks.exe"
 #define MyAppURL "https://github.com/jhopan/PanSocks-Desktop"
