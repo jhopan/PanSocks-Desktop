@@ -28,7 +28,8 @@ Fork dari [jhopan/SocksClient](https://github.com/jhopan/SocksClient) - hanya ba
 | **TUN gvisor** | Userspace network stack - tidak bergantung driver/kernel perangkat |
 | **MTU 1400** | Dioptimalkan untuk hotspot mobile (mencegah PMTU blackhole) |
 | **No console popup** | Core sing-box di-spawn dengan `CREATE_NO_WINDOW` (Windows) |
-| **HTTP ping** | Cek koneksi tiap 30 detik via `generate_204` (opsional, checkbox) |
+| **HTTP ping** | Cek koneksi tiap 30 detik via `generate_204`; saklarnya di menu `⋮` |
+| **Menu titik tiga** | `⋮` kanan atas: HTTP ping + About developer; versi & kredit ada di bawah judul |
 | **Preflight check** | Validasi IP -> TCP connect -> SOCKS5 auth sebelum tunnel naik |
 | **Cross-platform GUI** | Satu kode Gio untuk Windows, Linux, macOS |
 | **Password terenkripsi** | Windows DPAPI - Linux file 0600 |
@@ -48,9 +49,10 @@ Aset dibuat otomatis oleh `.github/workflows/build-desktop-release.yml` saat tag
 ## Quick Start
 
 ### Windows
-1. Download installer `.exe` -> install
-2. Buka aplikasi (UAC muncul - butuh admin untuk TUN)
+1. Download installer `.exe` -> install (folder `C:\Program Files (x86)\PanSocks`)
+2. Buka dari Start Menu (UAC muncul - butuh admin untuk TUN)
 3. Isi **Host** dan **Port** -> klik **Connect**
+4. Menu `⋮` di kanan atas: **HTTP ping** dan **About developer**
 
 ### Linux
 ```bash
@@ -145,6 +147,10 @@ resolver harus dari SOCKS server.
 | Bug fix / rebuild | tambah segmen 4 (`1.7.0` -> `1.7.0.1`) |
 
 Tag rilis desktop: `desktop-v<versi>`.
+
+Versi terbaru **1.8.0**: nama aplikasi jadi PanSocks, ikon "P" (sama dengan
+PanSocks-android), menu titik tiga (HTTP ping + About developer), dan
+pembersihan otomatis entri bernama lama oleh installer Windows.
 
 ## License
 
